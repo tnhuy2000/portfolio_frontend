@@ -84,7 +84,7 @@ export const LanguageSwitcher = ({ setIsOpen }: LanguageSwitcherType) => {
                       color: 'var(--color-primary-foreground)'
                     }}
                     onClick={() => handleLanguageChange(lang.code)}
-                    className="w-full px-4 py-3 text-left transition-all flex items-center gap-3 hover:cursor-pointer">
+                    className="w-full px-4 py-3 text-left transition-all flex items-baseline gap-2 hover:cursor-pointer">
                     <motion.span
                       className="text-2xl"
                       whileHover={{ scale: 1.2 }}
@@ -92,7 +92,7 @@ export const LanguageSwitcher = ({ setIsOpen }: LanguageSwitcherType) => {
                     >
                       {lang.flag}
                     </motion.span>
-                    <span>{lang.label}</span>
+                    <span className="text-[14px]">{lang.label}</span>
 
                     {/* Check mark for selected language */}
                     {locale === lang.code && <span className="ml-auto">✓</span>}

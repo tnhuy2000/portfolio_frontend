@@ -22,7 +22,7 @@ export const getImageUrl = (
 export const getImageStrapiUrl = (
   url: string
 ) => {
-  if (url.startsWith('http')) return url;
+  if (url?.startsWith('http')) return url;
   return `${STRAPI_URL}${url}`;
 };
 

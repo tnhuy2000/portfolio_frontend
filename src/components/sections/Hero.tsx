@@ -87,25 +87,34 @@ export default function Hero() {
                 <p className="pl-6">
                   name: <span className="text-emerald-600 dark:text-emerald-400">"{profile?.name}"</span>,
                 </p>
-                <p className="pl-6">
-                  role:{" "}
-                  <span className="text-emerald-600 dark:text-emerald-400">
-                    "<motion.span>{displayedText}</motion.span>"
-                  </span>
-                  <motion.span
-                    animate={{ opacity: [1, 0, 1] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
-                    className="inline-block w-[3px] h-5 bg-emerald-500 dark:bg-emerald-400 ml-1 align-middle"
-                  />
-                </p>
-                <p className="pl-6">
-                  location: <span className="text-emerald-600 dark:text-emerald-400">"{profile?.location}"</span>,
-                </p>
-                <p className="pl-6">
-                  experience: <span className="text-emerald-600 dark:text-emerald-400">"{profile?.experience}"</span>,
-                </p>
-                 <p className="pl-6">
-                  skills: [
+                {profile?.roles?.length && (
+                  <p className="pl-6">
+                    role:{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      "<motion.span>{displayedText}</motion.span>"
+                    </span>
+                    <motion.span
+                      animate={{ opacity: [1, 0, 1] }}
+                      transition={{ duration: 0.8, repeat: Infinity }}
+                      className="inline-block w-[3px] h-5 bg-emerald-500 dark:bg-emerald-400 ml-1 align-middle"
+                    />
+                  </p>
+                )}
+
+                {profile?.location &&
+                  <p className="pl-6">
+                    location: <span className="text-emerald-600 dark:text-emerald-400">"{profile?.location}"</span>,
+                  </p>
+                }
+
+                {profile?.experience &&
+                  <p className="pl-6">
+                    experience: <span className="text-emerald-600 dark:text-emerald-400">"{profile?.experience}"</span>,
+                  </p>
+                }
+                {profile?.skills?.length && (
+                  <p className="pl-6">
+                    skills: [
                     {profile?.skills?.map((skill, index) => (
                       <span key={index}>
                         <span className="text-emerald-600 dark:text-emerald-400">
@@ -115,8 +124,10 @@ export default function Hero() {
                       </span>
                     ))}
                     ]
-                </p>
-                
+                  </p>
+                )}
+
+
                 <p>{'}'}</p>
               </div>
             </div>
